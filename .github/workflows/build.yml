@@ -1,8 +1,15 @@
-name: Build APK
+name: Build Android
 
 on:
   push:
     branches: [main]
+    paths:
+      - "android/**"
+      - ".github/workflows/build.yml"
+  pull_request:
+    paths:
+      - "android/**"
+      - ".github/workflows/build.yml"
   workflow_dispatch:
 
 permissions:
@@ -11,6 +18,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
     steps:
       - uses: actions/checkout@v5
 
@@ -44,12 +54,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: PrintBar-v${{ steps.apk.outputs.version }}
-          path: PrintBar-v*.apk
+          path: android/PrintBar-v*.apk
 
       - name: Release
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.apk.outputs.version }}
           name: PrintBar v${{ steps.apk.outputs.version }}
-          files: PrintBar-v*.apk
+          files: android/PrintBar-v*.apk
           make_latest: true

@@ -1,17 +1,19 @@
-# PrintBar Android
+# PrintBar
 
-Avancement des imprimantes 3D (API CosmOS) dans une notification Android unique, calquée sur PrintBar PC : un segment par machine (nom, %, barre, temps restant + heure de fin), et une carte de détail par machine quand on déplie.
+Avancement des imprimantes 3D Cosmyx (API CosmOS), en un coup d'œil.
 
-- Plusieurs machines (réglages : une adresse par ligne, ou « Nom = adresse »).
-- Sans nom, une machine s'affiche « IP · fin du SN » (SN lu via /api/machine/device, ou /api/machine/profile sur les anciens logiciels CosmOS).
-- Notification : fichier, %, couche, temps restant, heure de fin, températures buse/plateau/caisson, état « Chauffe », modèle, SN, version logicielle.
-- Appui sur une notification : ouvre http://<ip>/mission-control-viewer/ de la machine.
-- Android 16 : demande de « Live Update » (pastille « 42 % » dans la barre d'état).
-- Alerte à la fin, en pause, en erreur ou si l'imprimante devient injoignable pendant une impression.
-- Tuile Réglages rapides pour activer/couper le suivi.
+| | Où | Dossier | Releases |
+|---|---|---|---|
+| **Windows** | barre des tâches Windows 11, entre la météo et Démarrer | [`windows/`](windows/LISEZMOI.md) | `windows-vX.Y` → `PrintBar-Windows-vX.Y.zip` |
+| **Android** | une notification unique (Pixel / Android 16) | [`android/`](android/README.md) | `vX.Y.Z` → `PrintBar-vX.Y.Z.apk` |
 
-## Installer
-Chaque push sur `main` construit l'APK (GitHub Actions) et le publie dans **Releases**.
-Sur le téléphone : Releases › dernière version › `PrintBar-vX.apk` › installer (autoriser l'installation depuis le navigateur).
+Les deux versions affichent la même chose : un segment par machine (nom ou « IP · fin du SN », %, barre, temps restant et heure de fin), le détail par machine (fichier, couches, températures, modèle, SN, logiciel), et ouvrent `http://<ip>/mission-control-viewer/` au clic.
 
-Le téléphone doit être sur le même réseau que l'imprimante (ou via VPN).
+Ce que les deux versions savent de l'API CosmOS : [`docs/API-CosmOS.md`](docs/API-CosmOS.md).
+
+## Builds
+
+GitHub Actions, un workflow par plateforme, déclenché seulement par ses propres fichiers :
+
+- `.github/workflows/windows.yml` : build sur `windows-latest` (.NET Framework 4.8) ; artefact sur chaque PR, release `windows-vX.Y` au merge sur `main` (la version vient de `windows/src/Program.cs`).
+- `.github/workflows/build.yml` : APK signée ; artefact sur chaque PR, release `vX.Y.Z` (« dernière version ») au merge sur `main`.

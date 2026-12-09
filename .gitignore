@@ -1,7 +1,10 @@
 .gradle/
 build/
-app/build/
+android/app/build/
 local.properties
 *.iml
 .idea/
 *.jks
+windows/bin/
+windows/obj/
+windows/out/
