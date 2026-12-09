@@ -11,7 +11,7 @@ using Microsoft.Win32;
 
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 [assembly: System.Reflection.AssemblyTitle("PrintBar")]
-[assembly: System.Reflection.AssemblyVersion("0.9.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.9.1.0")]
 
 namespace PrintBar
 {
@@ -298,7 +298,7 @@ namespace PrintBar
             scanDlg.FormClosed += (_, __) =>
             {
                 var dlg = scanDlg; scanDlg = null;
-                if (dlg.DialogResult != DialogResult.OK || dlg.Selected.Count == 0) return;
+                if (dlg.Selected.Count == 0) return;            // Fermer / Échap / croix : Selected reste vide
                 foreach (var m in dlg.Selected)
                     cfg.Printers.Add(new PrinterCfg { Name = "", Mode = "cosmos", Url = "http://" + m.Ip });
                 cfg.Save();

@@ -201,18 +201,22 @@ namespace PrintBar
             progress.Dock = DockStyle.Fill; progress.Margin = new Padding(P(6), P(6), P(6), P(6));
             bottom.Controls.Add(progress, 1, 0);
             addBtn.Text = "Ajouter la sélection"; addBtn.AutoSize = true; addBtn.Enabled = false;
-            closeBtn.Text = "Fermer"; closeBtn.AutoSize = true; closeBtn.DialogResult = DialogResult.Cancel;
+            closeBtn.Text = "Fermer"; closeBtn.AutoSize = true;
             bottom.Controls.Add(addBtn, 2, 0); bottom.Controls.Add(closeBtn, 3, 0);
 
             Controls.Add(listHost); Controls.Add(hint); Controls.Add(top); Controls.Add(bottom);
             AcceptButton = scanBtn; CancelButton = closeBtn;
 
             scanBtn.Click += (_, __) => { if (cts != null) cts.Cancel(); else StartScan(); };
+            // Fenêtre non modale (Show) : DialogResult ne la ferme pas, il faut appeler Close().
             addBtn.Click += (_, __) =>
             {
+                Selected.Clear();
                 foreach (ListViewItem it in list.CheckedItems) if (it.Tag is FoundMachine fm && !fm.AlreadyAdded) Selected.Add(fm);
                 DialogResult = DialogResult.OK;
+                Close();
             };
+            closeBtn.Click += (_, __) => { Selected.Clear(); DialogResult = DialogResult.Cancel; Close(); };
             Shown += (_, __) => StartScan();
             FormClosing += (_, __) => cts?.Cancel();
         }
